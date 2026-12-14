@@ -2,6 +2,7 @@ using System;
 using BoredGames.Common.Utils;
 using Microsoft.Extensions.Hosting;
 using Orleans.Configuration;
+using Orleans.Dashboard;
 using Orleans.Hosting;
 using StackExchange.Redis;
 
@@ -18,10 +19,7 @@ public static class HostBuilderExtensions
 
         if (CurrentEnvironment.IsLocal())
         {
-            builder.UseOrleansClient(clientBuilder =>
-            {
-                builder.UseOrleansClient(options => { options.UseLocalhostClustering(); });
-            });
+            builder.UseOrleansClient(options => { options.UseLocalhostClustering(); });
         }
         else
         {
@@ -30,6 +28,7 @@ public static class HostBuilderExtensions
             {
                 var redisConnectionString = builder.Configuration["REDIS_HOST"] ?? "redis";
                 clientBuilder
+                    .AddDashboard()
                     .UseRedisClustering(options =>
                     {
                         options.ConfigurationOptions = ConfigurationOptions.Parse(redisConnectionString!);

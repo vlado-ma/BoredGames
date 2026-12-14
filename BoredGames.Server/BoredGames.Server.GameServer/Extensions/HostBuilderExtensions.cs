@@ -4,6 +4,7 @@ using BoredGames.Common.Utils;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Orleans.Configuration;
+using Orleans.Dashboard;
 using Orleans.Hosting;
 using StackExchange.Redis;
 
@@ -31,6 +32,7 @@ public static class HostBuilderExtensions
             {
                 siloBuilder
                     .AddMemoryGrainStorage("Default")
+                    .AddDashboard()
                     .UseLocalhostClustering();
             });
         }
@@ -41,6 +43,7 @@ public static class HostBuilderExtensions
             {
                 var redisConnectionString = builder.Configuration["REDIS_HOST"] ?? "redis";
                 siloBuilder
+                    .AddDashboard()
                     .AddRedisGrainStorage("Default", options =>
                     { 
                         var configuration = ConfigurationOptions.Parse(redisConnectionString!);
