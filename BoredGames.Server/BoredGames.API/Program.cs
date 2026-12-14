@@ -13,6 +13,7 @@ using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Orleans.Dashboard;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -90,6 +91,7 @@ app.UseAuthorization();
 app.MapControllers();
 app.MapHub<GameHub>($"/hubs/{nameof(GameHub)}")
     .RequireCors(CorsPolicyExtensions.CorsPolicyName);
+app.MapOrleansDashboard(routePrefix: "/dashboard");
 app.Run();
 
 // In order to enable tests to run a test instance of a host
